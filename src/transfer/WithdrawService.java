@@ -3,13 +3,17 @@ package transfer;
 import account.BankAccount;
 import account.BusinessAccount;
 import account.StudentAccount;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import history.TransferLoggerService;
 
+@Singleton
 public class WithdrawService {
     private static final double BUSINESS_SERVICE_FEE = 0.01;
 
     private TransferLoggerService transferLoggerService;
 
+    @Inject
     public WithdrawService(TransferLoggerService transferLoggerService) {
         this.transferLoggerService = transferLoggerService;
     }

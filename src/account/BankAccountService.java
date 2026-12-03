@@ -1,16 +1,20 @@
 package account;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import currency.Currency;
 import person.AccountHolder;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class BankAccountService implements AccountService {
 
     private final BankAccountFactory bankAccountFactory;
     private final List<BankAccount> bankAccounts = new ArrayList<>();
 
+    @Inject
     public BankAccountService(BankAccountFactory bankAccountFactory) {
         this.bankAccountFactory = bankAccountFactory;
     }

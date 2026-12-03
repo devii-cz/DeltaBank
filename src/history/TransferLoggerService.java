@@ -1,17 +1,21 @@
 package history;
 
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import currency.Currency;
 import currency.MoneyPrinter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class TransferLoggerService {
 
     private final List<Transaction> history = new ArrayList<>();
     private final TransactionFactory transactionFactory;
     private final MoneyPrinter moneyPrinter;
 
+    @Inject
     public TransferLoggerService(TransactionFactory transactionFactory, MoneyPrinter moneyPrinter) {
         this.transactionFactory = transactionFactory;
         this.moneyPrinter = moneyPrinter;
