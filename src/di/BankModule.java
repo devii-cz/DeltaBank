@@ -5,6 +5,7 @@ import account.BankAccountService;
 import account.serialization.BankAccountGsonSerializer;
 import account.serialization.BankAccountSerializer;
 import account.serialization.BankAccountXmlSerializer;
+import com.coreoz.wisp.Scheduler;
 import com.google.inject.AbstractModule;
 import com.google.inject.Provides;
 import com.google.inject.Singleton;
@@ -36,5 +37,11 @@ public class BankModule extends AbstractModule {
     @Singleton
     MoneyPrinter provideMoneyPrinter(CurrencyConverter currencyConverter) {
         return new MoneyPrinter(currencyConverter, Currency.EUR);
+    }
+
+    @Provides
+    @Singleton
+    Scheduler provideScheduler() {
+        return new Scheduler();
     }
 }

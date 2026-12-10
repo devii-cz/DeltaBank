@@ -1,5 +1,6 @@
 package container;
 
+import account.AccountNumberGenerator;
 import account.AccountService;
 import account.BankAccountFactory;
 import account.BankAccountService;
@@ -21,7 +22,7 @@ public class ContainerFactory {
 
     public Container create() {
         AccountHolderFactory accountHolderFactory = new AccountHolderFactory();
-        BankAccountFactory bankAccountFactory = new BankAccountFactory();
+        BankAccountFactory bankAccountFactory = new BankAccountFactory(new AccountNumberGenerator());
         TransactionFactory transactionFactory = new TransactionFactory();
 
         CurrencyConverter currencyConverter = new FixedRateCurrencyConverter();
